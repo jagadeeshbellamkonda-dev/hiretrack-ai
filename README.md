@@ -3,10 +3,10 @@
 A web app that helps job seekers see how well their resume fits a job, and track every
 application from wishlist to offer.
 
-**Status: in progress.** Step 1 of 4 is done.
+**Status: in progress.** Step 2 of 4 is done.
 
 - [x] Project setup, database, signup, login and logout
-- [ ] Application pipeline on a Kanban board, with interview dates
+- [x] Application pipeline on a Kanban board, with interview dates
 - [ ] AI Resume Match: fit score, missing skills and three tailored bullet points
 - [ ] Job-hunt dashboard and demo data
 
@@ -107,12 +107,12 @@ backend/app/
   schemas/     the JSON that goes in and out
   services/    the rules
   routers/     the API endpoints
-backend/tests/
+backend/tests/ one file each for login, tables and applications
 frontend/src/
   api/         the only code that calls the backend
   context/     who is logged in
-  components/  shared pieces of screen
-  pages/       one file per page
+  components/  shared pieces of screen: layout, forms, interview list
+  pages/       one file per page: login, signup and the board
   styles/
 ```
 

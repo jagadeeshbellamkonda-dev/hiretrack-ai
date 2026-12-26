@@ -59,14 +59,20 @@ a { color: var(--accent); }
 }
 .field { display: grid; gap: 0.3rem; }
 .field label { font-weight: 600; }
-.field input {
+.field input,
+.field select,
+.field textarea {
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 0 0.75rem;
   border: 1px solid #7d8a96;
   border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
   font: inherit;
 }
+.field textarea { padding: 0.5rem 0.75rem; resize: vertical; }
 .field small { color: var(--muted); }
 .form-error { margin: 0; color: var(--danger); }
 
@@ -94,3 +100,72 @@ a { color: var(--accent); }
   padding: 1rem;
   text-align: center;
 }
+
+/* Kanban board: one column on a phone, five side by side on a wide screen */
+h2 { margin: 0; font-size: 1.1rem; }
+h3 { margin: 0; font-size: 1rem; }
+.muted { margin: 0; color: var(--muted); }
+.notice { display: grid; gap: 1rem; justify-items: start; }
+.board-head,
+.dialog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+@media (min-width: 960px) {
+  .board { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.column {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.column ul,
+.interviews ul { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.count {
+  display: inline-block;
+  min-width: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--line);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: grab;
+}
+.card[aria-busy='true'] { opacity: 0.65; }
+.card p { margin: 0; }
+.card-stage { display: grid; gap: 0.2rem; font-size: 0.85rem; color: var(--muted); }
+.card-stage select { width: 100%; min-height: 44px; font: inherit; }
+
+/* Add and edit pop-up */
+.dialog {
+  width: min(100% - 1rem, 32rem);
+  max-height: calc(100dvh - 1rem);
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.dialog::backdrop { background: rgb(23 33 43 / 0.5); }
+.stack { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+.button-danger { border-color: var(--danger); background: transparent; color: var(--danger); }
+.button-danger:hover { background: var(--ground); }
+.interviews { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.interviews ul { margin-top: 0.75rem; }
+.interviews li { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; }
