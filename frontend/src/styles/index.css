@@ -1,0 +1,96 @@
+:root {
+  --ink: #17212b;
+  --muted: #55626f;
+  --line: #ccd4db;
+  --surface: #ffffff;
+  --ground: #f1f4f6;
+  --accent: #0b5f59;
+  --accent-dark: #084a45;
+  --danger: #a32020;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ground);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; text-wrap: balance; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.brand { margin: 0; font-weight: 700; color: var(--accent); }
+
+.button {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:hover { background: var(--accent-dark); }
+.button:disabled { opacity: 0.65; cursor: progress; }
+.button-quiet { border-color: var(--line); background: transparent; color: var(--ink); }
+.button-quiet:hover { background: var(--ground); }
+
+/* Login and signup */
+.auth {
+  display: grid;
+  gap: 1.25rem;
+  align-content: center;
+  width: min(100% - 2rem, 24rem);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+.auth > p { margin: 0; }
+.auth-form {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.field { display: grid; gap: 0.3rem; }
+.field label { font-weight: 600; }
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid #7d8a96;
+  border-radius: 6px;
+  font: inherit;
+}
+.field small { color: var(--muted); }
+.form-error { margin: 0; color: var(--danger); }
+
+/* Signed-in pages */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.topbar .brand { flex-shrink: 0; }
+.topbar-account { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.topbar-account .button { flex-shrink: 0; }
+.topbar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.page { padding: 2rem clamp(1rem, 4vw, 2.5rem); overflow-wrap: anywhere; }
+.centered {
+  display: grid;
+  gap: 1rem;
+  place-content: center;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: 1rem;
+  text-align: center;
+}
