@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext.jsx'
 
 export default function Layout() {
@@ -13,6 +13,10 @@ export default function Layout() {
           <button className="button button-quiet" onClick={logout}>Log out</button>
         </div>
       </header>
+      <nav className="nav" aria-label="Main">
+        <NavLink to="/" end>Applications</NavLink>
+        <NavLink to="/match">Resume Match</NavLink>
+      </nav>
       <main className="page">
         <Outlet />
       </main>

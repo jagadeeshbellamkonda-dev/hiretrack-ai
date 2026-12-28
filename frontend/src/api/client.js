@@ -20,14 +20,16 @@ export async function request(path, { method = 'GET', body } = {}) {
   const headers = {}
   const token = tokenStore.get()
   if (token) headers.Authorization = `Bearer ${token}`
-  if (body) headers['Content-Type'] = 'application/json'
+  // For a file upload (FormData) the browser sets the content type itself.
+  const isFile = body instanceof FormData
+  if (body && !isFile) headers['Content-Type'] = 'application/json'
 
   let response
   try {
     response = await fetch(`/api/v1${path}`, {
       method,
       headers,
-      body: body && JSON.stringify(body),
+      body: isFile ? body : body && JSON.stringify(body),
     })
   } catch {
     throw new ApiError('Could not reach the server. Check your connection and try again.', 0)

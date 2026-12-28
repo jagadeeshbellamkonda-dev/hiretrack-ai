@@ -9,23 +9,6 @@ URL = "/api/v1/applications"
 WHEN = "2027-01-05T15:30:00+05:30"
 
 
-def new_user(client, email):
-    """Sign up and return the headers that log this user in."""
-    details = {"name": "Test", "email": email, "password": "correct-horse"}
-    token = client.post("/api/v1/auth/signup", json=details).json()["access_token"]
-    return {"Authorization": f"Bearer {token}"}
-
-
-@pytest.fixture
-def asha(client):
-    return new_user(client, "asha@example.com")
-
-
-@pytest.fixture
-def ravi(client):
-    return new_user(client, "ravi@example.com")
-
-
 def create(client, headers, **changes):
     body = {"company": "Acme", "role": "Developer"} | changes
     return client.post(URL, json=body, headers=headers)

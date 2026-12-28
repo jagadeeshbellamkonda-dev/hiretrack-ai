@@ -169,3 +169,48 @@ h3 { margin: 0; font-size: 1rem; }
 .interviews { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .interviews ul { margin-top: 0.75rem; }
 .interviews li { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; }
+
+/* Navigation */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.nav a {
+  padding: 0.6rem 0;
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a.active { border-bottom-color: var(--accent); }
+
+/* Resume Match */
+.match { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 46rem; }
+.panel {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.panel h3 { margin-top: 1.25rem; }
+.panel summary { padding: 0.6rem 0; cursor: pointer; }
+.panel input[type='file'] { padding: 0.6rem; }
+.field small { overflow-wrap: anywhere; }
+.resume-text {
+  max-height: 20rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  font: inherit;
+}
+.score strong { font-size: 2.5rem; color: var(--accent); }
+.bullets { display: grid; gap: 1rem; padding-left: 1.25rem; }
+.bullets p { margin: 0 0 0.5rem; }
+.warning {
+  padding: 0.6rem 0.75rem;
+  border-left: 4px solid #a86400;
+  background: #fff4e0;
+}

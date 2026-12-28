@@ -15,7 +15,8 @@ def build_engine(database_url: str, **options) -> Engine:
         # FastAPI may use a session from more than one worker thread.
         options.setdefault("connect_args", {"check_same_thread": False})
 
-    new_engine = create_engine(database_url, **options)
+    # Keeps saved values, such as resume text, out of database error messages.
+    new_engine = create_engine(database_url, hide_parameters=True, **options)
 
     if is_sqlite:
         # SQLite ignores foreign keys (and so ON DELETE CASCADE) unless each

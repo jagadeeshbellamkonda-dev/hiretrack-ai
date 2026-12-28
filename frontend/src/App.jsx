@@ -3,6 +3,7 @@ import Layout from './components/Layout.jsx'
 import { GuestOnly, RequireAuth } from './components/RouteGuards.jsx'
 import BoardPage from './pages/BoardPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
+import MatchPage from './pages/MatchPage.jsx'
 import SignupPage from './pages/SignupPage.jsx'
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route element={<Layout />}>
           <Route path="/" element={<BoardPage />} />
+          <Route path="/match" element={<MatchPage />} />
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

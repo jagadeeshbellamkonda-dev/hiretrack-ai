@@ -3,11 +3,11 @@
 A web app that helps job seekers see how well their resume fits a job, and track every
 application from wishlist to offer.
 
-**Status: in progress.** Step 2 of 4 is done.
+**Status: in progress.** Step 3 of 4 is done.
 
 - [x] Project setup, database, signup, login and logout
 - [x] Application pipeline on a Kanban board, with interview dates
-- [ ] AI Resume Match: fit score, missing skills and three tailored bullet points
+- [x] AI Resume Match: fit score, missing skills and three tailored bullet points
 - [ ] Job-hunt dashboard and demo data
 
 ## The problem
@@ -23,7 +23,10 @@ flowchart LR
   UI["React pages"] -->|"JSON + login token"| R["FastAPI routers"]
   R --> S["Services: the rules"]
   S --> M["SQLAlchemy models"] --> DB[("SQLite")]
-  S -.->|planned| AI["AI client"] -.-> C["Claude API"]
+  S -->|"one function"| AI["AI client: app/ai"]
+  AI --> F["Fake: sample data"]
+  AI --> O["Ollama on your computer"]
+  AI --> C["Claude API"]
 ```
 
 | Layer | Technology |
@@ -32,7 +35,8 @@ flowchart LR
 | Backend | FastAPI, SQLAlchemy |
 | Database | SQLite |
 | Login | JWT and bcrypt |
-| AI (planned) | Claude API |
+| AI | Fake, Ollama or Claude |
+| PDF text | pypdf |
 
 ## Design decisions
 
@@ -40,8 +44,10 @@ flowchart LR
   and changed in one place.
 - **The backend protects the data.** Private endpoints check the login token themselves and never
   rely on the frontend to hide a page.
-- **AI will sit behind one client.** Tests can then use a fake instead of the real model, and the
-  API key never reaches the browser.
+- **AI sits behind one client.** Only `app/ai` knows which provider is used, tests never call a real
+  model, and the API key never reaches the browser.
+- **The model never gives a score.** It lists skills with a quote from your resume. Python checks
+  each quote and does the maths: required skills count twice as much as the others.
 
 ## What it will not do
 
@@ -52,6 +58,17 @@ It does not apply to jobs for you, scrape job boards, or read your email or cale
 - It runs on your own computer. There is no cloud deployment.
 - The login token is kept in the browser's local storage. That suits a demo, but a public product
   would usually use a secure cookie.
+- **Privacy.** With `claude`, your resume and the job description are sent to Anthropic, and the
+  default model requires 30-day data retention. `fake` sends nothing, and `ollama` sends the text
+  only to `OLLAMA_HOST`.
+- A resume and a job description can each be 15,000 characters. With `ollama`, both together can
+  be 18,000, because a longer text might not fit and Ollama would drop part of it without saying.
+  Text that uses many tokens per character, such as some non-English scripts, could still overflow.
+- A quote only has to appear somewhere in the resume. It does not prove the quote shows the skill.
+- Number warnings see digits only, not words such as "thirty". Always check every bullet.
+- The provider name is not saved, and a match result leaves the screen when you reload.
+- If you delete an application, its match can be saved again.
+- Scanned PDFs have no text to read. Paste the text instead.
 
 Built from a course specification, with Claude writing the code.
 
@@ -88,6 +105,17 @@ npm run dev
 
 Open <http://localhost:5173>. The API's own test page is at <http://127.0.0.1:8000/docs>.
 
+## Choose an AI provider
+
+Set `AI_PROVIDER` in `backend/.env`, then stop and start the backend. Leave `AI_MODEL` empty to use
+the provider's default, and empty it again when you switch provider.
+
+| `AI_PROVIDER` | What you need | Default model |
+| --- | --- | --- |
+| `fake` (default) | Nothing. The results are sample data. | none |
+| `ollama` | [Ollama](https://ollama.com) running, then `ollama pull qwen2.5:7b` | `qwen2.5:7b` |
+| `claude` | `ANTHROPIC_API_KEY` in `backend/.env`. Calls cost money. | `claude-opus-5-6` |
+
 ## Run the tests
 
 In `backend`, with the virtual environment active:
@@ -105,14 +133,15 @@ backend/app/
   db/          the database connection
   models/      the five tables, one file each
   schemas/     the JSON that goes in and out
+  ai/          the only code that knows about AI providers
   services/    the rules
   routers/     the API endpoints
-backend/tests/ one file each for login, tables and applications
+backend/tests/ login, tables, applications, resumes, matches and the AI client
 frontend/src/
   api/         the only code that calls the backend
   context/     who is logged in
-  components/  shared pieces of screen: layout, forms, interview list
-  pages/       one file per page: login, signup and the board
+  components/  shared pieces of screen: layout, forms, interviews, match result
+  pages/       one file per page: login, signup, the board and Resume Match
   styles/
 ```
 
