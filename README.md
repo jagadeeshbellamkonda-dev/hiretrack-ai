@@ -10,6 +10,18 @@ application from wishlist to offer.
 - [x] AI Resume Match: fit score, missing skills and three tailored bullet points
 - [x] Job-hunt dashboard and demo data
 
+## Screenshots
+
+### Application board
+![Application board with five stages](docs/screenshots/board.png)
+
+### AI resume match
+![Match score, missing skills and tailored bullets](docs/screenshots/match.png)
+
+### Dashboard
+![Response rate, applications by stage and this week's interviews](docs/screenshots/dashboard.png)
+
+
 ## The problem
 
 Candidates often send the same resume to every job without knowing which skills each posting
