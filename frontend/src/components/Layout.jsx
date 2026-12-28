@@ -16,6 +16,7 @@ export default function Layout() {
       <nav className="nav" aria-label="Main">
         <NavLink to="/" end>Applications</NavLink>
         <NavLink to="/match">Resume Match</NavLink>
+        <NavLink to="/dashboard">Dashboard</NavLink>
       </nav>
       <main className="page">
         <Outlet />

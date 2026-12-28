@@ -3,12 +3,12 @@
 A web app that helps job seekers see how well their resume fits a job, and track every
 application from wishlist to offer.
 
-**Status: in progress.** Step 3 of 4 is done.
+**Status: complete.** All 4 steps are done.
 
 - [x] Project setup, database, signup, login and logout
 - [x] Application pipeline on a Kanban board, with interview dates
 - [x] AI Resume Match: fit score, missing skills and three tailored bullet points
-- [ ] Job-hunt dashboard and demo data
+- [x] Job-hunt dashboard and demo data
 
 ## The problem
 
@@ -49,6 +49,18 @@ flowchart LR
 - **The model never gives a score.** It lists skills with a quote from your resume. Python checks
   each quote and does the maths: required skills count twice as much as the others.
 
+## How the response rate is worked out
+
+**Response rate = replies ÷ sent**, as a whole percent with halves rounded up (62.5% shows as 63%).
+If nothing has been sent, the dashboard says so instead of showing 0%.
+
+- **Sent:** applications in Applied, Interview or Offer. A Rejected one counts only if it has an
+  applied date or at least one interview. Wishlist never counts.
+- **Reply:** a sent application that is in Interview, Offer or Rejected, or has at least one
+  interview. Each application counts once.
+
+"This week" is Monday 00:00 to the next Monday 00:00 in your local time.
+
 ## What it will not do
 
 It does not apply to jobs for you, scrape job boards, or read your email or calendar.
@@ -69,6 +81,13 @@ It does not apply to jobs for you, scrape job boards, or read your email or cale
 - The provider name is not saved, and a match result leaves the screen when you reload.
 - If you delete an application, its match can be saved again.
 - Scanned PDFs have no text to read. Paste the text instead.
+- A Rejected application that was sent counts as a reply, even if you marked it rejected after
+  hearing nothing. That can make the response rate look better than it is.
+- The app keeps no history of stages. If you move an application back to Applied and it has no
+  interview, its reply is no longer counted.
+- The response rate covers all your applications, not a chosen period.
+- **The demo password is public** (it is in this code). The demo user is for local use only.
+  Anyone who signs up as `demo@example.com` would have that account replaced by `--reset`.
 
 Built from a course specification, with Claude writing the code.
 
@@ -105,6 +124,22 @@ npm run dev
 
 Open <http://localhost:5173>. The API's own test page is at <http://127.0.0.1:8000/docs>.
 
+## Load the demo data
+
+In `backend`, with the virtual environment active:
+
+```bash
+python -m app.demo
+```
+
+It creates `demo@example.com` with the password `demo-password-123`, a made-up resume and 10
+invented applications with interviews, dated around today. It calls no AI and creates no match, so
+you can run one yourself.
+
+If the demo user already exists, nothing changes. `python -m app.demo --reset` replaces that user's
+data, including its matches, and leaves every other user alone. Because the password is public, use
+the demo user on your own computer only.
+
 ## Choose an AI provider
 
 Set `AI_PROVIDER` in `backend/.env`, then stop and start the backend. Leave `AI_MODEL` empty to use
@@ -129,6 +164,7 @@ pytest
 ```
 backend/app/
   main.py      starts the API and creates the tables
+  demo.py      loads the demo data
   core/        settings, password hashing, login tokens
   db/          the database connection
   models/      the five tables, one file each
@@ -136,12 +172,12 @@ backend/app/
   ai/          the only code that knows about AI providers
   services/    the rules
   routers/     the API endpoints
-backend/tests/ login, tables, applications, resumes, matches and the AI client
+backend/tests/ one file for each feature
 frontend/src/
   api/         the only code that calls the backend
   context/     who is logged in
   components/  shared pieces of screen: layout, forms, interviews, match result
-  pages/       one file per page: login, signup, the board and Resume Match
+  pages/       one file per page: login, signup, board, Resume Match and dashboard
   styles/
 ```
 

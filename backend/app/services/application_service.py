@@ -41,7 +41,7 @@ def list_applications(db: Session, user: User) -> list[ApplicationResponse]:
 
 def create_application(db: Session, user: User, data: ApplicationCreate) -> ApplicationResponse:
     application = Application(user_id=user.id, **data.model_dump())
-    _fill_applied_date(application, previous_stage=None)
+    fill_applied_date(application, previous_stage=None)
     db.add(application)
     db.commit()
     return _response(application, [])
@@ -55,7 +55,7 @@ def update_application(
     # Only the fields that were sent. The others keep their values.
     for field, value in data.model_dump(exclude_unset=True).items():
         setattr(application, field, value)
-    _fill_applied_date(application, previous_stage)
+    fill_applied_date(application, previous_stage)
     db.commit()
     interviews = db.scalars(
         select(Interview)
@@ -76,7 +76,7 @@ def add_interview(
 ) -> Interview:
     application = _own_application(db, user, application_id)
     values = data.model_dump()
-    values["scheduled_at"] = _to_stored_utc(data.scheduled_at)
+    values["scheduled_at"] = to_stored_utc(data.scheduled_at)
     interview = Interview(application_id=application.id, **values)
     db.add(interview)
     db.commit()
@@ -89,7 +89,7 @@ def update_interview(
     interview = _own_interview(db, user, application_id, interview_id)
     changes = data.model_dump(exclude_unset=True)
     if "scheduled_at" in changes:
-        changes["scheduled_at"] = _to_stored_utc(changes["scheduled_at"])
+        changes["scheduled_at"] = to_stored_utc(changes["scheduled_at"])
     for field, value in changes.items():
         setattr(interview, field, value)
     db.commit()
@@ -124,13 +124,13 @@ def _own_interview(db: Session, user: User, application_id: int, interview_id: i
     return interview
 
 
-def _fill_applied_date(application: Application, previous_stage: str | None) -> None:
+def fill_applied_date(application: Application, previous_stage: str | None) -> None:
     entered_applied = application.stage == Stage.APPLIED and previous_stage != Stage.APPLIED
     if entered_applied and application.applied_date is None:
         application.applied_date = date.today()
 
 
-def _to_stored_utc(value: datetime) -> datetime:
+def to_stored_utc(value: datetime) -> datetime:
     # SQLite drops timezones, so convert to UTC first and store it without one.
     return value.astimezone(timezone.utc).replace(tzinfo=None)
 

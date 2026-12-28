@@ -187,6 +187,29 @@ h3 { margin: 0; font-size: 1rem; }
 }
 .nav a.active { border-bottom-color: var(--accent); }
 
+/* Dashboard */
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 46rem; }
+.bars,
+.week { display: grid; gap: 0.75rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.bars li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+.bars strong { text-align: right; }
+.bar { height: 1rem; border: 1px solid var(--line); border-radius: 4px; background: var(--ground); }
+.bar span { display: block; height: 100%; background: var(--accent); }
+.week li { padding: 0.75rem; border: 1px solid var(--line); border-radius: 8px; }
+.week .done { background: var(--ground); color: var(--muted); }
+.tag {
+  margin-left: 0.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
 /* Resume Match */
 .match { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 46rem; }
 .panel {
